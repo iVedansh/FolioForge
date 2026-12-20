@@ -1,0 +1,2 @@
+# Resume-based template recommendations
+Dashboard recommendations appear when a reviewed resume is saved. Starting a recommended template copies reviewed content into a new unsaved draft. Design settings also suggest templates based on current content. Rules are local and do not use AI or external APIs. Existing autosave and native runtimes are unchanged. 23 automated tests passed; full browser and production build not tested.
