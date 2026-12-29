@@ -1,0 +1,15 @@
+node_modules
+.next
+.env*
+!.env.example
+
+*.tsbuildinfo
+.vercel/
+*.log
+*.pem
+*.key
+*.p12
+*.pfx
+*.zip
+audit-report.json
+build-report.txt

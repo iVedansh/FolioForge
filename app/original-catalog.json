@@ -1,0 +1,142 @@
+[
+  {
+    "folder": "01_3d-portfolio",
+    "port": 3101,
+    "manager": "pnpm",
+    "kind": "next",
+    "licensed": true
+  },
+  {
+    "folder": "02_3d-portfolio",
+    "port": 3102,
+    "manager": "npm",
+    "kind": "next",
+    "licensed": true
+  },
+  {
+    "folder": "03_portfolio-template",
+    "port": 3103,
+    "manager": "npm",
+    "kind": "static",
+    "licensed": true
+  },
+  {
+    "folder": "04_portfolio",
+    "port": 3104,
+    "manager": "npm",
+    "kind": "static",
+    "licensed": false
+  },
+  {
+    "folder": "05_developer-portfolio",
+    "port": 3105,
+    "manager": "npm",
+    "kind": "next",
+    "licensed": true
+  },
+  {
+    "folder": "06_portfolio",
+    "port": 3106,
+    "manager": "npm",
+    "kind": "manual",
+    "licensed": true
+  },
+  {
+    "folder": "07_free-developer-portfolio-template",
+    "port": 3107,
+    "manager": "npm",
+    "kind": "next",
+    "licensed": true
+  },
+  {
+    "folder": "08_dev-portfolio",
+    "port": 3108,
+    "manager": "npm",
+    "kind": "vite",
+    "licensed": true
+  },
+  {
+    "folder": "09_gitfolio",
+    "port": 3109,
+    "manager": "npm",
+    "kind": "next",
+    "licensed": true
+  },
+  {
+    "folder": "10_portfolio-template",
+    "port": 3110,
+    "manager": "npm",
+    "kind": "manual",
+    "licensed": true
+  },
+  {
+    "folder": "11_portfolio-v1",
+    "port": 3111,
+    "manager": "yarn",
+    "kind": "manual",
+    "licensed": true
+  },
+  {
+    "folder": "12_devportfolio",
+    "port": 3112,
+    "manager": "npm",
+    "kind": "manual",
+    "licensed": true
+  },
+  {
+    "folder": "13_cleanfolio",
+    "port": 3113,
+    "manager": "yarn",
+    "kind": "manual",
+    "licensed": true
+  },
+  {
+    "folder": "14_simplefolio",
+    "port": 3114,
+    "manager": "npm",
+    "kind": "manual",
+    "licensed": true
+  },
+  {
+    "folder": "15_masterPortfolio",
+    "port": 3115,
+    "manager": "npm",
+    "kind": "manual",
+    "licensed": true
+  },
+  {
+    "folder": "16_portfolio-website",
+    "port": 3116,
+    "manager": "npm",
+    "kind": "vite",
+    "licensed": true
+  },
+  {
+    "folder": "17_Portfolio",
+    "port": 3117,
+    "manager": "pnpm",
+    "kind": "next",
+    "licensed": true
+  },
+  {
+    "folder": "18_nextjs-portfolio-template",
+    "port": 3118,
+    "manager": "npm",
+    "kind": "next",
+    "licensed": true
+  },
+  {
+    "folder": "19_minimal-portfolio",
+    "port": 3119,
+    "manager": "pnpm",
+    "kind": "next",
+    "licensed": true
+  },
+  {
+    "folder": "20_vscode-portfolio",
+    "port": 3120,
+    "manager": "bun",
+    "kind": "next",
+    "licensed": true
+  }
+]

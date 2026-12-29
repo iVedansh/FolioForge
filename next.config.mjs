@@ -1,0 +1,7 @@
+import {configuredOrigins} from './server/native-registry.mjs';
+const production=process.env.NODE_ENV==='production';
+// Inline scripts are currently required by the exported srcdoc preview and Next hydration.
+// Tighten to nonces after the preview architecture is separated.
+const csp=["default-src 'self'","base-uri 'self'","object-src 'none'","frame-ancestors 'none'","script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com https://esm.sh"+(!production?" 'unsafe-eval'":""),"style-src 'self' 'unsafe-inline' https://fonts.googleapis.com","font-src 'self' data: https://fonts.gstatic.com","img-src 'self' data: blob: https:","connect-src 'self' https: http://127.0.0.1:* ws://127.0.0.1:* ws://localhost:*","frame-src 'self' blob: "+Object.values(configuredOrigins()).join(" "),"worker-src 'self' blob:"].join('; ');
+import path from 'node:path';import {fileURLToPath} from 'node:url';const projectRoot=path.dirname(fileURLToPath(import.meta.url));
+export default {turbopack:{root:projectRoot},serverExternalPackages:['mongoose','archiver'],devIndicators:false,async headers(){return [{source:'/:path*',headers:[{key:'X-Content-Type-Options',value:'nosniff'},{key:'X-Frame-Options',value:'DENY'},{key:'Referrer-Policy',value:'strict-origin-when-cross-origin'},{key:'Content-Security-Policy',value:"frame-ancestors 'none'; object-src 'none'; base-uri 'self'"},{key:'Content-Security-Policy-Report-Only',value:csp},...(production&&process.env.NEXTAUTH_URL?.startsWith('https://')?[{key:'Strict-Transport-Security',value:'max-age=31536000'}]:[])]}]}};

@@ -1,0 +1,8 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {metadataFor,applyMetadata,exportFilename} from '../server/publish-tools.mjs';
+test('metadata defaults and custom overrides',()=>{assert.equal(metadataFor({name:'Alex',role:'Engineer'}).title,'Alex | Engineer');assert.equal(metadataFor({seoTitle:'Custom',seoDescription:'Summary'}).openGraph.description,'Summary')});
+test('metadata escapes markup and replaces old title',()=>{const h=applyMetadata('<head><title>Old</title></head>',{seoTitle:'<script>"',seoDescription:'A & B'});assert.ok(h.includes('&lt;script&gt;&quot;'));assert.ok(!h.includes('<title>Old'));assert.ok(h.includes('A &amp; B'));});
+test('safe personalized filename',()=>assert.equal(exportFilename({name:'../Alex Smith'}),'alex-smith-portfolio.zip'));
+import {resumeLink,resumeMarkup} from '../server/publish-tools.mjs';
+test('public resume link requires HTTPS without credentials',()=>{assert.equal(resumeLink({resumeUrl:'javascript:alert(1)'}),'');assert.equal(resumeLink({resumeUrl:'https://user:pass@example.com'}),'');assert.match(resumeMarkup({resumeUrl:'https://example.com/resume.pdf?a=1&b=2'}),/a=1&amp;b=2/)});
+test('canonical and indexing metadata',()=>{const h=applyMetadata('<head><meta name="robots" content="index"></head>',{allowIndex:false,canonicalUrl:'https://example.com/'});assert.match(h,/noindex,nofollow/);assert.match(h,/rel="canonical" href="https:\/\/example.com\/"/);assert.equal((h.match(/name="robots"/g)||[]).length,1)});
+test('invalid canonical omitted',()=>assert.equal(metadataFor({canonicalUrl:'javascript:alert(1)'}).alternates,undefined));

@@ -1,0 +1,4 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {repositoryProject,mergeProjects} from '../server/github-project.mjs';
+test('repository maps to editable project',()=>assert.deepEqual(repositoryProject({name:'demo',description:'Example',html_url:'https://github.com/a/demo',language:'Python',topics:['science']}),{title:'demo',description:'Example',link:'https://github.com/a/demo',technologies:'Python, science'}));
+test('rejects non GitHub links',()=>assert.throws(()=>repositoryProject({html_url:'https://example.com/a'})));
+test('merge preserves edits and avoids duplicates',()=>{const a={title:'Edited',link:'https://github.com/a/demo'};assert.deepEqual(mergeProjects([a],[{title:'New',link:a.link}]),[a]);assert.equal(mergeProjects(Array.from({length:30},()=>a),[{link:'https://github.com/a/other'}]).length,30)});

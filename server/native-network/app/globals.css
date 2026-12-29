@@ -1,0 +1,245 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --background-image-gradient-radial: radial-gradient(var(--tw-gradient-stops));
+  --background-image-gradient-conic: conic-gradient(
+    from 180deg at 50% 50%,
+    var(--tw-gradient-stops)
+  );
+
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  --color-chart-1: hsl(var(--chart-1));
+  --color-chart-2: hsl(var(--chart-2));
+  --color-chart-3: hsl(var(--chart-3));
+  --color-chart-4: hsl(var(--chart-4));
+  --color-chart-5: hsl(var(--chart-5));
+
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+    to {
+      height: 0;
+    }
+  }
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+
+  /* Tailwind CSS v4 gives buttons cursor: default; keep the v3 pointer. */
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@utility container {
+  @apply px-4 md:px-6 lg:px-8 mx-auto max-w-[1400px];
+}
+
+@layer utilities {
+  :root {
+    --foreground-rgb: 0, 0, 0;
+    --background-start-rgb: 214, 219, 220;
+    --background-end-rgb: 255, 255, 255;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --foreground-rgb: 255, 255, 255;
+      --background-start-rgb: 0, 0, 0;
+      --background-end-rgb: 0, 0, 0;
+    }
+  }
+}
+
+@layer base {
+	:root {
+		--background: 240 20% 3.9%;
+		--foreground: 0 0% 98%;
+
+		--card: 240 17% 8%;
+		--card-foreground: 0 0% 98%;
+
+		--popover: 240 20% 3.9%;
+		--popover-foreground: 0 0% 98%;
+
+		--primary: 169 70% 40%;
+		--primary-foreground: 0 0% 98%;
+
+		--secondary: 260 55% 56%;
+		--secondary-foreground: 0 0% 98%;
+
+		--accent: 37 90% 64%;
+		--accent-foreground: 240 10% 3.9%;
+
+		--muted: 240 10% 16%;
+		--muted-foreground: 240 5% 64.9%;
+
+		--destructive: 0 84.2% 60.2%;
+		--destructive-foreground: 0 0% 98%;
+
+		--border: 240 10% 16%;
+		--input: 240 10% 16%;
+		--ring: 240 5% 64.9%;
+
+		--chart-1: 169 70% 40%;
+		/* teal */
+		--chart-2: 260 55% 56%;
+		/* purple */
+		--chart-3: 37 90% 64%;
+		/* amber */
+		--chart-4: 330 70% 58%;
+		/* pink */
+		--chart-5: 210 80% 64%;
+		/* blue */
+
+		--radius: 0.5rem;
+	}
+}
+
+@layer base {
+	* {
+		@apply border-border;
+	}
+
+	body {
+		@apply bg-background text-foreground;
+		font-feature-settings: "rlig" 1, "calt" 1;
+	}
+}
+
+.animate-in {
+	animation: animateIn 0.3s ease-in-out;
+}
+
+@keyframes animateIn {
+	from {
+		opacity: 0;
+		transform: translateY(10px);
+	}
+
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.skill-bar {
+	@apply relative h-2 bg-muted rounded-full overflow-hidden;
+}
+
+.skill-progress {
+	@apply absolute top-0 left-0 h-full bg-primary rounded-full transition-all duration-1000;
+}
+
+/* Three.js canvas */
+.canvas-container {
+	@apply h-[50vh] w-full sm:h-[70vh] md:h-[80vh] lg:h-screen;
+}
+
+.nav-link {
+	@apply relative;
+}
+
+.nav-link::after {
+	content: '';
+	@apply absolute left-0 bottom-0 w-0 h-[2px] bg-primary transition-all duration-300;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+	@apply w-full;
+}
+
+.card-gradient {
+	@apply relative overflow-hidden;
+}
+
+.card-gradient::before {
+	content: '';
+	@apply pointer-events-none absolute inset-0 bg-linear-to-br/srgb from-transparent via-transparent to-primary/10 opacity-0 transition-opacity duration-300;
+}
+
+.card-gradient:hover::before {
+	@apply opacity-100;
+}
+
+.text-gradient {
+	@apply bg-clip-text text-transparent bg-linear-to-r/srgb from-primary via-secondary to-accent;
+}
+
+.section-title {
+	@apply text-3xl font-bold mb-8 inline-block;
+}
+
+.section-title::after {
+	content: '';
+	@apply block h-1 w-1/2 bg-primary mt-2 rounded-full;
+}
+
+.mask-image {
+	-webkit-mask-image: linear-gradient(to top, transparent, black 50%);
+	mask-image: linear-gradient(to top, transparent, black 50%);
+}
+#contact{padding:clamp(32px,6vw,80px) clamp(20px,5vw,64px);overflow-wrap:anywhere}#contact a{display:inline-flex;padding:10px 16px;margin:12px 10px 0 0;border:1px solid currentColor;border-radius:8px;text-transform:capitalize;text-decoration:none}#contact a:hover{background:rgba(128,128,128,.12)}

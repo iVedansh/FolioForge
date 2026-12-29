@@ -1,0 +1,1 @@
+export async function api(url,method='GET',data,expected){const r=await fetch('/api/'+url,{method,headers:{'Content-Type':'application/json',...(expected?{'If-Match':expected}:{})},body:data?JSON.stringify(data):undefined});if(!r.ok){let msg='Request failed ('+r.status+')';try{msg=(await r.json()).error||msg}catch{}throw Error(msg)}return r;}

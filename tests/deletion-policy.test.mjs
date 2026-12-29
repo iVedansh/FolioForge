@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {deletionAuthorized} from '../server/deletion-policy.mjs';
+test('credential deletion requires verified password',()=>{assert.equal(deletionAuthorized({owner:'credentials:123',authenticatedAt:100,now:100}),false);assert.equal(deletionAuthorized({owner:'credentials:123',passwordVerified:true}),true)});
+test('Google deletion requires recent server authentication',()=>{for(const authenticatedAt of [undefined,0,400001])assert.equal(deletionAuthorized({owner:'google:123',authenticatedAt,now:400000}),false);assert.equal(deletionAuthorized({owner:'google:123',authenticatedAt:100001,now:400000}),true)});
+test('unknown identities cannot delete accounts',()=>assert.equal(deletionAuthorized({owner:'other:123',passwordVerified:true}),false));

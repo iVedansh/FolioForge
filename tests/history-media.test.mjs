@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {packHistory,unpackHistory,publicDraft} from '../server/history-media.mjs';
+import {readFileSync} from 'node:fs';
+const image='data:image/jpeg;base64,'+'A'.repeat(80000);
+const snapshot={at:'2026-01-01',data:{name:'Example',projects:[{image,title:'Project'}],certifications:[{image}],customSections:[]}};
+test('identical history images are stored once and restored losslessly',()=>{const versions=Array.from({length:10},()=>structuredClone(snapshot));const packed=packHistory(versions);assert.equal(Object.keys(packed.historyMedia).length,1);assert.deepEqual(unpackHistory(packed.versions,packed.historyMedia),versions);assert.ok(JSON.stringify(packed).length<JSON.stringify(versions).length/10);assert.equal(versions[0].data.projects[0].image,image);});
+test('legacy history remains readable and unused media is removed on repack',()=>{assert.deepEqual(unpackHistory([snapshot]),[snapshot]);const packed=packHistory([snapshot]);assert.deepEqual(packHistory(unpackHistory(packed.versions,packed.historyMedia).slice(1)),{versions:[],historyMedia:{}});});
+test('public draft restores history and does not expose storage internals',()=>{const packed=packHistory([snapshot]);const result=publicDraft({owner:'private',data:snapshot.data,...packed});assert.deepEqual(result.versions,[snapshot]);assert.equal(result.owner,undefined);assert.equal(result.historyMedia,undefined);assert.throws(()=>unpackHistory(packed.versions,{}),/Missing history media/);});
+test('dashboard projection is lightweight and duplication fetches full draft',()=>{const route=readFileSync('app/api/[...path]/route.ts','utf8');const studio=readFileSync('app/studio.tsx','utf8');assert.match(route,/select\('_id updatedAt data.name data.role data.template'\)/);assert.match(studio,/const full=await \(await api\("portfolios\/"\+d._id\)\).json\(\)/);assert.match(route,/packHistory\(\[\.\.\.unpackHistory/);});
