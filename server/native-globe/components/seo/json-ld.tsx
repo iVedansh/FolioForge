@@ -15,7 +15,7 @@ import {
 import { SERVICES } from "@/constants/services-constants";
 import { SKILL_CHIPS } from "@/constants/skills-constants";
 
-const [city, country] = HERO_LOCATION.split(",").map((part) => part.trim());
+const [city, country] = HERO_LOCATION.split(",").map((part: string)  => part.trim());
 
 const person = {
   "@type": "Person",

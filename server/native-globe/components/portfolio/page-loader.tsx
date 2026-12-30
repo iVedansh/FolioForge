@@ -45,7 +45,7 @@ export const PageLoader: FC = () => {
 
         <div className="mt-7 overflow-hidden md:mt-9">
           <div className="flex items-center gap-3 text-3xl font-black tracking-tight md:gap-4 md:text-5xl">
-            {FIRST_LINE.map((word, i) => (
+            {FIRST_LINE.map((word: string, i: number) => (
               <span
                 key={word + i}
                 className={`reveal ${i === 0 ? "text-white" : "text-gradient"}`}
