@@ -15,3 +15,6 @@ audit-report.json
 build-report.txt
 dist/
 *-audit.json
+
+out/
+next-env.d.ts
