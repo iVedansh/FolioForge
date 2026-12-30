@@ -10,11 +10,15 @@ import RevealAnimation from "@/components/reveal-animations";
 
 export async function generateStaticParams() {
   const posts = getBlogPosts();
+
+  if (posts.length === 0) {
+    return [{ slug: "__empty__" }];
+  }
+
   return posts.map((post) => ({
     slug: post.slug,
   }));
 }
-
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const post = getBlogPost(slug);

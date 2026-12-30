@@ -11,8 +11,8 @@ import {
 import { usePreloader } from "../preloader";
 import { BlurIn, BoxReveal } from "../reveal-animations";
 import ScrollDownIcon from "../scroll-down-icon";
-import { SiGithub, SiLinkedin, SiX } from "react-icons/si";
-
+import { SiGithub, SiX } from "react-icons/si";
+import { FaLinkedinIn as SiLinkedin } from "react-icons/fa";
 
 import SectionWrapper from "../ui/section-wrapper";
 

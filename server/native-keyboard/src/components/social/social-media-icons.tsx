@@ -3,7 +3,8 @@
 import { useInView } from "motion/react";
 import React, { useRef } from "react";
 import { Button } from "../ui/button";
-import { SiGithub, SiInstagram, SiLinkedin, SiX } from "react-icons/si";
+import { SiGithub, SiInstagram,  SiX } from "react-icons/si";
+import { FaLinkedinIn as SiLinkedin } from "react-icons/fa";
 import { config } from "@/data/config";
 import Link from "next/link";
 
