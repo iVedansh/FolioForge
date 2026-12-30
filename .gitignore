@@ -13,3 +13,5 @@ node_modules
 *.zip
 audit-report.json
 build-report.txt
+dist/
+*-audit.json
